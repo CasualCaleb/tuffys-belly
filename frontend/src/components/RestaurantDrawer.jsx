@@ -11,7 +11,6 @@ export default function RestaurantDrawer({ restaurant, onClose, isDarkMode = tru
 
   async function loadReviews() {
     try {
-      console.log({API_URL});
       const url = `${API_URL}/api/reviews` + (restaurant ? `?store=${encodeURIComponent(restaurant.name)}` : '');
       const res = await fetch(url, { credentials: 'include' });
       const data = await res.json();
