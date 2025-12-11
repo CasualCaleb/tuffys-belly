@@ -1,0 +1,372 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior-y: contain;
+  overflow-y: scroll;   /* allow scrolling */
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f5f5f5;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 5px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Dark mode scrollbar */
+.dark-mode {
+  scrollbar-color: #555 #1a1a1a;
+}
+
+.dark-mode::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.dark-mode::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+.dark-mode::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  padding-top: 40px; /* buffer at top so top-left card/review isn't overlapped */
+}
+
+/* Two-column layout: left scrolls, right map stays visible */
+.content-split {
+  display: flex;
+  gap: 00px;
+  align-items: flex-start;
+  padding: 0 20px 40px; /* horizontal padding and bottom space */
+}
+
+.left-pane {
+  flex: 1 1 0;
+  width: 650px;
+  height: 90vh;
+  overflow: auto;
+
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: leftPaneIn 0.6s ease-out forwards;
+}
+
+@keyframes leftPaneIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.right-pane {
+  right: 40px;                 /* aligns with your app-container padding */
+  margin: 15px;              /* 20px breathing room left/right */
+
+  width: 110%;
+
+  height: 90vh;  /* 40px top padding + 40px safety space */
+  box-sizing: border-box;
+
+  overflow: hidden;            /* keeps map tidy inside panel */
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+
+  /* Entry animation */
+  opacity: 0;
+  transform: translateX(20px);
+  animation: rightPaneIn 0.45s ease-out forwards;
+}
+
+@keyframes rightPaneIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.right-pane .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.content-split {
+  display: grid;
+  grid-template-columns: 0.35fr 0.9fr;
+  gap: 0px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .content-split {
+    grid-template-columns: 1fr;
+  }
+  .right-pane {
+    position: relative;
+    height: 60vh;
+    top: 0;
+  }
+}
+
+/* Review Drawer Panel */
+.review-drawer {
+  position: absolute;
+  top: 75px;
+  left: 50%;                    /* center horizontally */
+  transform: translate(-50%, -110%); /* hidden state: slightly above */
+  width: 60vw;                  /* responsive width */
+  max-width: 1000px;
+  min-width: 360px;
+  height: 80%;
+  background: #f9f9f9;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transition: transform 300ms cubic-bezier(.2,.9,.3,1), opacity 300ms ease;
+  opacity: 0;
+  z-index: 900;
+  overflow-y: auto;
+  border-radius: 24px;
+  overflow-x: hidden;
+}
+
+.review-drawer.open {
+  transform: translate(-50%, 0); /* moved into place */
+  background: #f9f9f9;
+  opacity: 1;
+}
+
+.dropdown-content {
+  background: #ffffff;
+  border-radius: 0 0 10px 10px; /* round the bottom corners to match the card */
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Review Drawer Text Box */
+.review-textarea {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;   /* rounded corners */
+  box-sizing: border-box;
+  background: white;
+  min-height: 140px;    /* ensures it's reasonably tall even if rows omitted */
+  max-height: 60vh;
+  overflow-y: auto;
+  width: 100%;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+  background: #333;
+  border: 2px solid #555;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.theme-toggle:hover {
+  background: #444;
+  transform: scale(1.05);
+}
+
+/* Dark Mode Styles (default) */
+.app-container.dark-mode {
+  background: #121212;
+  color: #fff;
+}
+
+.app-container.dark-mode .theme-toggle {
+  background: #333;
+  border-color: #555;
+  color: #fff;
+}
+
+/* Light Mode Styles */
+.app-container.light-mode {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.app-container.light-mode .theme-toggle {
+  background: #e0e0e0;
+  border-color: #999;
+  color: #333;
+}
+
+.app-container.light-mode .theme-toggle:hover {
+  background: #d0d0d0;
+}
+
+/* Login Button */
+.login-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3000;
+  background: #333;
+  border: 2px solid #555;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.login-button:hover {
+  background: #444;
+  transform: scale(1.05);
+}
+
+/* Login Drawer Panel */
+.login-drawer-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+background: rgba(0,0,0,0.45);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 3000;
+opacity: 0;
+animation: fadeIn 0.25s ease forwards;
+}
+
+
+.login-drawer {
+background: #fff;
+width: 380px;
+max-width: 90%;
+padding: 28px;
+border-radius: 16px;
+box-shadow: 0 8px 26px rgba(0,0,0,0.25);
+animation: popIn 0.25s ease forwards;
+}
+
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+
+@keyframes popIn {
+from {
+transform: scale(0.85);
+opacity: 0;
+}
+to {
+transform: scale(1);
+opacity: 1;
+}
+}
+
+
+.login-drawer h2 {
+margin-top: 0;
+font-size: 22px;
+font-weight: 600;
+text-align: center;
+}
+
+
+.login-drawer input {
+width: 100%;
+padding: 12px;
+margin: 10px 0;
+border-radius: 8px;
+border: 1px solid #ccc;
+font-size: 14px;
+box-sizing: border-box;
+}
+
+
+.login-drawer button {
+width: 100%;
+padding: 12px;
+margin-top: 10px;
+background: #333;
+color: white;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-size: 15px;
+font-weight: 600;
+transition: 0.25s ease;
+}
+
+
+.login-drawer button:hover {
+background: #444;
+transform: scale(1.03);
+}
+
+
+.logout-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 3000;
+  background: #333;
+  border: 2px solid #555;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.logout-button:hover {
+  background: #444;
+  transform: scale(1.05);
+}
+
+.user-display {
+  position: fixed;
+  top: 20px;
+  right: 100px;
+  z-index: 3000;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+}

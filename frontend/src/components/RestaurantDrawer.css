@@ -1,0 +1,183 @@
+/* Drawer Panel */
+.restaurant-drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% - 40vw - 40px);
+  max-width: 670px;
+  background: #212125;
+  padding: 20px;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.35);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease, box-shadow 0.2s ease;
+  z-index: 1100;
+  overflow-y: auto;
+}
+
+.light-mode .restaurant-drawer {
+  background: #ffffff;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.15);
+  color: #000;
+}
+
+.restaurant-drawer.open {
+  transform: translateX(0);
+}
+
+/* Mobile Drawer */
+@media (max-width: 768px) {
+  .restaurant-drawer {
+    width: 100%;
+    height: 60%;
+    bottom: 0;
+    top: auto;
+    transform: translateY(100%);
+  }
+  .restaurant-drawer.open {
+    transform: translateY(0);
+  }
+}
+
+.restaurant-icon img {
+  position: absolute;
+  top: 160px;
+  left: 35px;
+  height: 115px;
+  object-fit: contain; /* prevents distortion */
+  flex-shrink: 0;       /* ensures it doesn't warp inside flex layouts */
+  z-index: 9999;
+
+  border-radius: 12px;
+  filter: drop-shadow(0 0 8px rgba(0,0,0,0.2));
+}
+
+/* Inner Layout */
+.drawer-inner img {
+  display: flex;
+  flex-direction: column;
+  height: 50%;
+  width: 100%;
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.drawer-section {
+  padding-top: 10px;
+}
+
+.light-mode .drawer-section h2,
+.light-mode .drawer-section h3,
+.light-mode .drawer-section h4,
+.light-mode .drawer-section p {
+  color: #000;
+}
+
+.light-mode .drawer-section {
+  color: #333;
+}
+
+/* Close Button */
+.drawer-close {
+  display: flex;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  padding: 12px;
+  cursor: pointer;
+  margin-left: auto; /* pushes it all the way right */
+}
+
+/* Banner */
+.drawer-banner {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+  display: flex;
+  align-items: flex-end;
+
+  filter: drop-shadow(0px 0px 6px rgba(0, 0, 0, 0.2));
+}
+
+.drawer-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.drawer-title {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+  color: #fff;
+}
+
+.light-mode .drawer-title {
+  color: #000;
+}
+
+/* Carousel */
+.reviews-carousel {
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.reviews-carousel .no-reviews {
+  padding: 12px;
+  color: #777;
+}
+
+.light-mode .reviews-carousel .no-reviews {
+  color: #555;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden; /* merged comment + rule */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  scroll-snap-align: center;
+  min-width: 85%;
+  background: #2a2a2a;
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.light-mode .carousel-slide {
+  background: #f5f5f5;
+  color: #000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.carousel-slide h4 {
+  margin: 0 0 6px;
+}
+
+.carousel-slide p {
+  margin: 0;
+}
+
+.carousel-slide .slide-rating {
+  color: #f5b400;
+  margin-bottom: 6px;
+}
