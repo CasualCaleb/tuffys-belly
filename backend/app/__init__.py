@@ -9,16 +9,25 @@ def create_app():
     # Secret key
     app.secret_key = os.environ.get("FLASK_SECRET_KEY", "supersecretkey")
 
-    # Session / cookie config
-    app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
-    app.config['SESSION_COOKIE_HTTPONLY'] = True
-    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-    # If using HTTPS in production:
-    # app.config['SESSION_COOKIE_SECURE'] = True
+    # --------------------------------------------------------
+    # SESSION / COOKIE SETTINGS — THE IMPORTANT FIXES
+    # --------------------------------------------------------
 
-    # ----------------------------------------------------
-    # ✅ Allow ALL origins *while* supporting cookies
-    # ----------------------------------------------------
+    # How long a login lasts
+    app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
+
+    # Prevent JavaScript from reading the cookie (good)
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
+
+    # *** FIX 1: Allow cookies to be sent cross-site (Vercel => Render) ***
+    app.config['SESSION_COOKIE_SAMESITE'] = 'None'
+
+    # *** FIX 2: Required for SameSite=None to work in all browsers ***
+    app.config['SESSION_COOKIE_SECURE'] = True
+
+    # --------------------------------------------------------
+    # CORS SETTINGS — ALLOW ALL ORIGINS + CREDENTIALS
+    # --------------------------------------------------------
     CORS(
         app,
         resources={r"/*": {"origins": "*"}},
@@ -26,7 +35,9 @@ def create_app():
         allow_headers="*"
     )
 
-    # Register routes
+    # --------------------------------------------------------
+    # REGISTER ROUTES
+    # --------------------------------------------------------
     from app.routes import bp
     app.register_blueprint(bp, url_prefix='/api')
 
